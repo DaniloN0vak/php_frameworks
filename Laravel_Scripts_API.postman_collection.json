@@ -1,0 +1,176 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+        "name": "Laravel Scripts API (Collection v2)",
+        "description": "Postman collection for testing the CRUD API endpoints for Scripts developed in Laravel 11 Framework.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Create Script (POST)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Очищення кешу Laravel\",\n    \"content\": \"php artisan cache:clear\",\n    \"language\": \"bash\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/scripts",
+                    "protocol": "http",
+                    "host": [
+                        "127.0.0.1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "scripts"
+                    ]
+                },
+                "description": "Створення нового запису скрипта в базі даних. Використовує Eloquent ORM. Повертає статус 201 Created."
+            },
+            "response": []
+        },
+        {
+            "name": "2. Get All Scripts (GET)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/scripts",
+                    "protocol": "http",
+                    "host": [
+                        "127.0.0.1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "scripts"
+                    ]
+                },
+                "description": "Отримання повного списку всіх наявних скриптів у форматі JSON. Повертає статус 200 OK."
+            },
+            "response": []
+        },
+        {
+            "name": "3. Get Single Script (GET)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/scripts/1",
+                    "protocol": "http",
+                    "host": [
+                        "127.0.0.1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "scripts",
+                        "1"
+                    ]
+                },
+                "description": "Отримання детальної інформації про конкретний скрипт за його ID. Використовує Implicit Route Model Binding."
+            },
+            "response": []
+        },
+        {
+            "name": "4. Update Script (PUT)",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Оновлена назва: Очищення кешу Laravel\",\n    \"language\": \"php\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/scripts/1",
+                    "protocol": "http",
+                    "host": [
+                        "127.0.0.1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "scripts",
+                        "1"
+                    ]
+                },
+                "description": "Оновлення полів наявного скрипта за його ID. Повертає статус 200 OK з оновленими даними."
+            },
+            "response": []
+        },
+        {
+            "name": "5. Delete Script (DELETE)",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/scripts/1",
+                    "protocol": "http",
+                    "host": [
+                        "127.0.0.1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "scripts",
+                        "1"
+                    ]
+                },
+                "description": "Видалення запису скрипта з бази даних за його ID. Повертає статус 204 No Content."
+            },
+            "response": []
+        }
+    ]
+}
